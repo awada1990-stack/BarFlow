@@ -18,7 +18,7 @@
   label.plan:hover { border-color:var(--orange); } label.plan input { margin-top:6px; }
   label.plan b { color:var(--navy); } label.plan .p { margin-left:auto; font-weight:700; white-space:nowrap; }
   .f { margin:12px 0; } .f label { display:block; font-weight:600; font-size:14px; margin-bottom:3px; }
-  input[type=text], input[type=email] { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+  input[type=text], input[type=email], select { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; }
   .hint { color:var(--mute); font-size:13px; margin-top:3px; }
   .err { color:var(--bad); font-size:14px; margin-top:4px; display:none; }
   button { border:0; border-radius:10px; background:var(--orange); color:#fff; font:inherit; font-weight:700; padding:13px 26px; cursor:pointer; font-size:17px; }
@@ -44,14 +44,31 @@
     <h2>2. Your details <span class="ar">بياناتك</span></h2>
     <div class="f"><label for="name">Full name / الاسم</label><input id="name" type="text" autocomplete="name"></div>
     <div class="f"><label for="email">Email (your activation code is sent here) / البريد (يصلك كود التفعيل عليه)</label><input id="email" type="email" autocomplete="email"></div>
+    <div class="f"><label for="src">How did you hear about BarFlow? (optional) / كيف سمعت عن BarFlow؟ (اختياري)</label>
+      <select id="src">
+        <option value="">— choose / اختر —</option>
+        <option value="google">Google / web search · بحث في Google</option>
+        <option value="youtube">YouTube</option>
+        <option value="linkedin">LinkedIn</option>
+        <option value="facebook">Facebook</option>
+        <option value="instagram">Instagram</option>
+        <option value="tiktok">TikTok</option>
+        <option value="x">X (Twitter)</option>
+        <option value="reddit">Reddit</option>
+        <option value="msstore">Microsoft Store</option>
+        <option value="ai">AI assistant (ChatGPT, Gemini…) · مساعد ذكاء اصطناعي</option>
+        <option value="directory">Software directory (G2, AlternativeTo, SaaSHub) · دليل برامج</option>
+        <option value="friend">Colleague or friend · زميل أو صديق</option>
+        <option value="other">Other · غير ذلك</option>
+      </select></div>
     <p class="hint">You do <b>not</b> need your Computer ID now: you will receive a short 16-character activation code by email and type it in the program.
       <span class="ar">لا تحتاج رقم الجهاز الآن: يصلك بالبريد كود تفعيل قصير من 16 حرفاً وتكتبه في البرنامج.</span></p>
 
-    <div class="f"><label><input id="ok" type="checkbox"> I accept the <a href="terms.html" target="_blank">Terms</a>, <a href="privacy.html" target="_blank">Privacy Policy</a> and <a href="refund.html" target="_blank">Refund Policy</a> (3 days).</label>
+    <div class="f"><label><input id="ok" type="checkbox"> I accept the <a href="terms.html" target="_blank">Terms</a>, <a href="privacy.html" target="_blank">Privacy Policy</a> and <a href="refund.html" target="_blank">Refund Policy</a>.</label>
       <div class="err" id="okErr">Please tick the box to continue.</div></div>
     <div class="err" id="formErr"></div>
     <button type="submit">Continue to secure payment &rarr;</button>
-    <p class="hint">Payment is handled by Lemon Squeezy: cards and PayPal (Apple Pay / Google Pay too, where your device and browser support them). Your activation code is emailed automatically within a minute.
+    <p class="hint" id="payHint">Payment is handled by Lemon Squeezy: cards and PayPal (Apple Pay / Google Pay too, where your device and browser support them). Your activation code is emailed automatically within a minute.
       <span class="ar">الدفع عبر Lemon Squeezy ويصلك كود التفعيل بالبريد تلقائياً خلال دقيقة.</span></p>
     <p class="hint">Programs: download BarFlow (Excel) from <a href="index.html">our home page</a> and Cutting Plan from the <a href="https://apps.microsoft.com/detail/9N9P9HSBWGD3">Microsoft Store</a> (no Windows warning).
       <span class="ar">البرامج: نزّل BarFlow (إكسل) من <a href="index.html">الصفحة الرئيسية</a>، ونزّل Cutting Plan من <a href="https://apps.microsoft.com/detail/9N9P9HSBWGD3">متجر Microsoft</a> (بدون تحذير من Windows).</span></p>
@@ -79,7 +96,22 @@
     bundle: "https://barflow.lemonsqueezy.com/checkout/buy/155520b2-ba1c-4e13-a9b0-f5bbba52ec42",
     starter: "https://barflow.lemonsqueezy.com/checkout/buy/d9a3240f-5baa-4cf0-bcf2-7800bcb9cb6c"
   };
-  // Prices shown here must match what you set in Lemon Squeezy.
+  // ---- Paddle (replaces Lemon Squeezy before 31 March 2027) ----
+  // PROVIDER: 'lemonsqueezy' (today) or 'paddle'. Test Paddle before the switch with  buy.html?pay=paddle
+  var PROVIDER = 'lemonsqueezy';
+  // Client-side token from Paddle > Developer tools > Authentication (starts with live_ ; it is public by design, NOT the API key)
+  var PADDLE_TOKEN = 'live_4f169cd88ecb8ce09893c5acbfb';
+  var PADDLE_PRICE = {
+    bbs6m:  'pri_01m7tbfxxf34g0s7na6qbe6hpn',
+    bbs1y:  'pri_01m7tbhdzcj1gkzs04w8p0a9x7',
+    bbs5pc: 'pri_01m7tbj97az46r426qj86nvd3t',
+    cp100:  'pri_01m7tbjwey8eq3kn57hrfmpx1g',
+    cp300:  'pri_01m7tbkfxerhyyx0j7spxk0wyv',
+    cp1000: 'pri_01m7tbm7pgexa5r563hexx564x',
+    bundle: 'pri_01m7tbmve3ygdg4fw1jp0d28nj',
+    starter: 'pri_01m7tbnch438dqfa3ydntbja8e'
+  };
+  // Prices shown here must match what you set in Lemon Squeezy and Paddle.
   var PLANS = [
     { id: "bundle", name: "Complete package",               desc: "BarFlow BBS 1 year + Cutting Plan 100 runs, one code for both programs", price: "$55" },
     { id: "starter", name: "Starter bundle",               desc: "BarFlow BBS 6 months + Cutting Plan 50 runs, one code for both programs", price: "$35" },
@@ -116,6 +148,10 @@
   pick(pre);
 
   function show(id, on) { $(id).style.display = on ? 'block' : 'none'; }
+  if ((PROVIDER === 'paddle' || q.get('pay') === 'paddle') && PADDLE_TOKEN && $('payHint')) {
+    $('payHint').innerHTML = 'Payment is handled by our reseller Paddle.com: cards, PayPal, Apple Pay and Google Pay. Your activation code is emailed automatically within a minute.' +
+      ' <span class="ar">الدفع عبر Paddle.com ويصلك كود التفعيل بالبريد تلقائياً خلال دقيقة.</span>';
+  }
 
   $('f').addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -126,16 +162,21 @@
     else show('formErr', false);
     if (bad) return;
 
-    var base = CHECKOUT[current.id];
+    var usePaddle = (PROVIDER === 'paddle' || q.get('pay') === 'paddle') && PADDLE_TOKEN && PADDLE_PRICE[current.id];
+    var base = usePaddle ? 'paddle' : CHECKOUT[current.id];
     if (!base) {
       var body = 'Package: ' + current.name + '%0D%0AName: ' + encodeURIComponent(name);
       $('mailLink').href = 'mailto:support@barflowapp.com?subject=' + encodeURIComponent('Buy ' + current.name) + '&body=' + body;
       show('soon', true); $('soon').scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    var parts = ['checkout[email]=' + encodeURIComponent(email), 'checkout[name]=' + encodeURIComponent(name)];
     var pr = promoFor(current.id), dc = q.get('discount');
     if (pr) dc = pr.code;                                  // launch offer: the buyer never types the code
+    var src = ($('src') && $('src').value) || '';
+    if (src) { try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({event:true,path:'heard-'+src,title:'heard-'+src});}catch(e){} }
+    if (usePaddle) { openPaddle(name, email, dc, src); return; }
+    var parts = ['checkout[email]=' + encodeURIComponent(email), 'checkout[name]=' + encodeURIComponent(name)];
+    if (src) parts.push('checkout[custom][source]=' + encodeURIComponent(src));
     if (dc) parts.push('checkout[discount_code]=' + encodeURIComponent(dc));
     if (current.id === 'bundle' || current.id === 'starter') {
       // secret token of THIS browser: Lemon Squeezy hands it back to our server with the order, so the thank-you page can show the code to its buyer only
@@ -150,6 +191,33 @@
     var go = base + (base.indexOf('?') < 0 ? '?' : '&') + parts.join('&');
     setTimeout(function(){ location.href = go; }, 250);
   });
+
+  // Paddle overlay checkout. Every plan gets a secret ref, so thanks.html can show the code for all packages.
+  function newRef() {
+    var ref = '';
+    try { var a = new Uint8Array(24); crypto.getRandomValues(a); var al = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'; for (var i = 0; i < a.length; i++) ref += al.charAt(a[i] % 62); } catch (e) {}
+    return ref;
+  }
+  function openPaddle(name, email, dc, src) {
+    var ref = newRef();
+    if (ref) { try { localStorage.setItem('bf_order', JSON.stringify({ ref: ref, plan: current.id, t: Date.now() })); } catch (e) {} }
+    try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({event:true,path:'checkout-paddle-'+current.id,title:'checkout-paddle-'+current.id});}catch(e){}
+    var go = function () {
+      if (!window.__bfPaddleReady) { window.Paddle.Initialize({ token: PADDLE_TOKEN }); window.__bfPaddleReady = true; }
+      var opt = {
+        items: [{ priceId: PADDLE_PRICE[current.id], quantity: 1 }],
+        customer: { email: email },
+        customData: { plan: current.id, ref: ref || 'none', name: name.slice(0, 80), source: src || 'unknown' },
+        settings: { displayMode: 'overlay', locale: /^ar/i.test(navigator.language || '') ? 'ar' : 'en', successUrl: 'https://barflowapp.com/thanks.html' }
+      };
+      if (dc) opt.discountCode = dc;
+      window.Paddle.Checkout.open(opt);
+    };
+    if (window.Paddle) return go();
+    var s = document.createElement('script'); s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'; s.onload = go;
+    s.onerror = function () { $('formErr').textContent = 'The payment window could not load. Please try again or write to support@barflowapp.com.'; show('formErr', true); };
+    document.head.appendChild(s);
+  }
 })();
 </script>
 <script data-goatcounter="https://barflow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
