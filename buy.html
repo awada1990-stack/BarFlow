@@ -68,8 +68,8 @@
       <div class="err" id="okErr">Please tick the box to continue.</div></div>
     <div class="err" id="formErr"></div>
     <button type="submit">Continue to secure payment &rarr;</button>
-    <p class="hint" id="payHint">Payment is handled by Lemon Squeezy: cards and PayPal (Apple Pay / Google Pay too, where your device and browser support them). Your activation code is emailed automatically within a minute.
-      <span class="ar">الدفع عبر Lemon Squeezy ويصلك كود التفعيل بالبريد تلقائياً خلال دقيقة.</span></p>
+    <p class="hint" id="payHint">Payment is handled by our reseller Paddle.com: cards, PayPal, Apple Pay and Google Pay. Your activation code is emailed automatically within a minute.
+      <span class="ar">الدفع عبر Paddle.com ويصلك كود التفعيل بالبريد تلقائياً خلال دقيقة.</span></p>
     <p class="hint">Programs: download BarFlow (Excel) from <a href="index.html">our home page</a> and Cutting Plan from the <a href="https://apps.microsoft.com/detail/9N9P9HSBWGD3">Microsoft Store</a> (no Windows warning).
       <span class="ar">البرامج: نزّل BarFlow (إكسل) من <a href="index.html">الصفحة الرئيسية</a>، ونزّل Cutting Plan من <a href="https://apps.microsoft.com/detail/9N9P9HSBWGD3">متجر Microsoft</a> (بدون تحذير من Windows).</span></p>
   </div>
@@ -97,8 +97,8 @@
     starter: "https://barflow.lemonsqueezy.com/checkout/buy/d9a3240f-5baa-4cf0-bcf2-7800bcb9cb6c"
   };
   // ---- Paddle (replaces Lemon Squeezy before 31 March 2027) ----
-  // PROVIDER: 'lemonsqueezy' (today) or 'paddle'. Test Paddle before the switch with  buy.html?pay=paddle
-  var PROVIDER = 'lemonsqueezy';
+  // PROVIDER: 'paddle' (default since the switch) or 'lemonsqueezy'. Fallback link until 31 March 2027:  buy.html?pay=ls
+  var PROVIDER = 'paddle';
   // Client-side token from Paddle > Developer tools > Authentication (starts with live_ ; it is public by design, NOT the API key)
   var PADDLE_TOKEN = 'live_4f169cd88ecb8ce09893c5acbfb';
   var PADDLE_PRICE = {
@@ -127,7 +127,7 @@
   var q = new URLSearchParams(location.search);
   var current = PLANS[0];
 
-  // launch offer (promo.js, expires by itself): the two bundles show the discounted price and get the code at checkout
+  // offers (promo.js, expire by themselves): the plans of the active offer show the discounted price and get the code at checkout
   var PROMO = window.BF_PROMO && window.BF_PROMO.active ? window.BF_PROMO : null;
   function promoFor(id) { return PROMO && PROMO.plans[id] ? PROMO : null; }
   PLANS.forEach(function (p) {
@@ -148,9 +148,10 @@
   pick(pre);
 
   function show(id, on) { $(id).style.display = on ? 'block' : 'none'; }
-  if ((PROVIDER === 'paddle' || q.get('pay') === 'paddle') && PADDLE_TOKEN && $('payHint')) {
-    $('payHint').innerHTML = 'Payment is handled by our reseller Paddle.com: cards, PayPal, Apple Pay and Google Pay. Your activation code is emailed automatically within a minute.' +
-      ' <span class="ar">الدفع عبر Paddle.com ويصلك كود التفعيل بالبريد تلقائياً خلال دقيقة.</span>';
+  var PADDLE_ON = ((PROVIDER === 'paddle' && q.get('pay') !== 'ls') || q.get('pay') === 'paddle') && !!PADDLE_TOKEN;
+  if (!PADDLE_ON && $('payHint')) {
+    $('payHint').innerHTML = 'Payment is handled by Lemon Squeezy: cards and PayPal (Apple Pay / Google Pay too, where your device and browser support them). Your activation code is emailed automatically within a minute.' +
+      ' <span class="ar">الدفع عبر Lemon Squeezy ويصلك كود التفعيل بالبريد تلقائياً خلال دقيقة.</span>';
   }
 
   $('f').addEventListener('submit', function (ev) {
@@ -162,7 +163,7 @@
     else show('formErr', false);
     if (bad) return;
 
-    var usePaddle = (PROVIDER === 'paddle' || q.get('pay') === 'paddle') && PADDLE_TOKEN && PADDLE_PRICE[current.id];
+    var usePaddle = PADDLE_ON && PADDLE_PRICE[current.id];
     var base = usePaddle ? 'paddle' : CHECKOUT[current.id];
     if (!base) {
       var body = 'Package: ' + current.name + '%0D%0AName: ' + encodeURIComponent(name);

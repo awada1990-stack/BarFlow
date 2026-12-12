@@ -1,5 +1,7 @@
-/* BarFlow offers - one shared file for every page. Offers: FEWCM (launch, 30%, until 15 Nov 2026 23:59 Amman) and BFCM26
-   (Black Friday / Cyber Monday, 20%, 27 Nov 00:00 - 30 Nov 2026 23:59 Amman = 26 Nov 21:00:00 - 30 Nov 20:59:59 UTC). Only one offer is active at a time;
+/* BarFlow offers - one shared file for every page. Offers: FEWCM (launch, 30%, until 15 Nov 2026 23:59 Amman), BFCM26
+   (Black Friday / Cyber Monday, 20%, 27 Nov 00:00 - 30 Nov 2026 23:59 Amman = 26 Nov 21:00:00 - 30 Nov 20:59:59 UTC) and NEWYEAR27
+   (New Year, 20% on ALL 8 plans, 31 Dec 2026 00:00 - 6 Jan 2027 23:59 Amman = 30 Dec 21:00:00 - 6 Jan 20:59:59 UTC; Paddle discount
+   dsc_01m9mfascb6s7zwmk9qd7r6eby is switched on for checkout at the start by a scheduled task). Only one offer is active at a time;
    outside every window nothing is shown and nothing is added (list prices). Visitors' time zone is irrelevant: all limits are absolute UTC instants.
    ORIGINAL FEWCM NOTES:
    Until 15 Nov 2026 23:59 Amman time (UTC+3): banner on top, struck-through prices + "-30% - FEWCM" badge on the two discounted plans,
@@ -15,11 +17,17 @@
     { code: 'BFCM26', pct: 20, start: Date.parse('2026-11-26T21:00:00Z'), end: Date.parse('2026-11-30T20:59:59Z'),
       plans: { bundle: { old: '$55', now: '$44.00' }, starter: { old: '$35', now: '$28.00' } },
       en: 'Black Friday / Cyber Monday: 20% off the Complete package and the Starter bundle with code {C} &mdash; until 30 Nov',
-      ar: 'عرض الجمعة السوداء وسايبر مونداي: خصم 20% على الباقة الكاملة وباقة البداية بالكود {C} &mdash; حتى 30 نوفمبر' }
+      ar: 'عرض الجمعة السوداء وسايبر مونداي: خصم 20% على الباقة الكاملة وباقة البداية بالكود {C} &mdash; حتى 30 نوفمبر' },
+    { code: 'NEWYEAR27', pct: 20, start: Date.parse('2026-12-30T21:00:00Z'), end: Date.parse('2027-01-06T20:59:59Z'),
+      plans: { bundle: { old: '$55', now: '$44.00' }, starter: { old: '$35', now: '$28.00' },
+               bbs6m: { old: '$30', now: '$24.00' }, bbs1y: { old: '$45', now: '$36.00' }, bbs5pc: { old: '$170', now: '$136.00' },
+               cp100: { old: '$20', now: '$16.00' }, cp300: { old: '$50', now: '$40.00' }, cp1000: { old: '$140', now: '$112.00' } },
+      en: 'New Year offer: 20% off all plans with code {C} &mdash; ends 6 January 2027',
+      ar: 'عرض رأس السنة: خصم 20% على كل الباقات بالكود {C} &mdash; ينتهي 6 يناير 2027' }
   ];
   var NOW = Date.now(), SIM = false, OFFER = null, NEXT = Infinity;
   // TEST ONLY (simulated clock): ?bf_now=2026-11-28T12:00:00Z in the page address; it only changes what THIS page shows,
-  // Lemon Squeezy always enforces the real dates at checkout.
+  // the checkout (Paddle; Lemon Squeezy for the older codes) always enforces the real dates.
   try { var sm = /[?&]bf_now=([0-9TZ:\-+.]+)(?:&|#|$)/.exec(location.search); if (sm && !isNaN(Date.parse(sm[1]))) { NOW = Date.parse(sm[1]); SIM = true; } } catch (e) {}
   OFFERS.forEach(function (o) {
     if (NOW >= o.start && NOW <= o.end && !OFFER) OFFER = o;
@@ -97,7 +105,7 @@
   function clicks() {
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a.buy') : null; if (!a) return;
-      var m = /plan=(bundle|starter)\b/.exec(a.getAttribute('href') || ''); if (!m) return;
+      var m = /plan=([a-z0-9]+)\b/.exec(a.getAttribute('href') || ''); if (!m || !PLANS[m[1]]) return;
       ev('promo-buy-' + m[1] + '-' + lang());
     }, true);
   }
