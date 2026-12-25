@@ -5,8 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buy BarFlow</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-  :root { --navy:#12305a; --orange:#f28c28; --bg:#f4f6fa; --ink:#1b2430; --mute:#5e6b7d; --line:#dde3ec; --bad:#c0392b; }
+  :root { --navy:#0E2240; --orange:#FF5A1F; --bg:#f4f6fa; --ink:#1b2430; --mute:#5e6b7d; --line:#dde3ec; --bad:#c0392b; }
   * { box-sizing:border-box; }
   body { margin:0; font:16px/1.6 "Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); }
   header { background:var(--navy); color:#fff; border-bottom:5px solid var(--orange); padding:26px 20px; text-align:center; }
@@ -31,7 +34,7 @@
 <script src="/promo.js"></script>
 </head>
 <body>
-<header><a href="index.html"><h1>Bar<span>Flow</span></h1></a><div>Buy a licence &middot; شراء ترخيص</div></header>
+<header><a href="index.html"><h1><img src="/logo-white.svg" alt="BarFlow" width="205" height="56" style="vertical-align:middle"></h1></a><div>Buy a licence &middot; شراء ترخيص</div></header>
 <main>
 <form id="f" novalidate>
   <div class="card">
@@ -84,21 +87,19 @@
 <script>
 (function () {
   // ======================= SETTINGS YOU EDIT (see the Sales Launch Guide) =======================
-  // Paste each product's Lemon Squeezy checkout link between the quotes (Share button of the product).
+  // Direct payment links of another shop (none: the only checkout is Paddle, below).
   // A plan left empty = "Online payment is opening soon" message for that plan.
   var CHECKOUT = {
-    bbs6m:  "https://barflow.lemonsqueezy.com/checkout/buy/737babdb-b78e-4290-9316-12d1777f1a84",
-    bbs1y:  "https://barflow.lemonsqueezy.com/checkout/buy/1fdb295b-ebba-421c-8e61-a40a1a8a2e0b",
-    bbs5pc: "https://barflow.lemonsqueezy.com/checkout/buy/1c107c7a-edf1-4d9f-a333-862877101839",
-    cp100:  "https://barflow.lemonsqueezy.com/checkout/buy/7317ccb2-d761-4fc8-83f6-d14c4bf33227",
-    cp300:  "https://barflow.lemonsqueezy.com/checkout/buy/a7c594a6-e222-4036-b941-067d9eca9a28",
-    cp1000: "https://barflow.lemonsqueezy.com/checkout/buy/a23297d5-d8e0-4400-82da-806fe7440df2",
-    bundle: "https://barflow.lemonsqueezy.com/checkout/buy/155520b2-ba1c-4e13-a9b0-f5bbba52ec42",
-    starter: "https://barflow.lemonsqueezy.com/checkout/buy/d9a3240f-5baa-4cf0-bcf2-7800bcb9cb6c"
+    bbs6m:  "",
+    bbs1y:  "",
+    bbs5pc: "",
+    cp100:  "",
+    cp300:  "",
+    cp1000: "",
+    bundle: "",
+    starter: ""
   };
-  // ---- Paddle (replaces Lemon Squeezy before 31 March 2027) ----
-  // PROVIDER: 'paddle' (default since the switch) or 'lemonsqueezy'. Fallback link until 31 March 2027:  buy.html?pay=ls
-  var PROVIDER = 'paddle';
+  // ---- Paddle ----
   // Client-side token from Paddle > Developer tools > Authentication (starts with live_ ; it is public by design, NOT the API key)
   var PADDLE_TOKEN = 'live_4f169cd88ecb8ce09893c5acbfb';
   var PADDLE_PRICE = {
@@ -111,7 +112,7 @@
     bundle: 'pri_01m7tbmve3ygdg4fw1jp0d28nj',
     starter: 'pri_01m7tbnch438dqfa3ydntbja8e'
   };
-  // Prices shown here must match what you set in Lemon Squeezy and Paddle.
+  // Prices shown here must match what you set in Paddle.
   var PLANS = [
     { id: "bundle", name: "Complete package",               desc: "BarFlow BBS 1 year + Cutting Plan 100 runs, one code for both programs", price: "$55" },
     { id: "starter", name: "Starter bundle",               desc: "BarFlow BBS 6 months + Cutting Plan 50 runs, one code for both programs", price: "$35" },
@@ -146,13 +147,11 @@
   var pre = q.get('plan');
   if (!pre) pre = q.get('bbs') && q.get('cp') ? 'bundle' : (q.get('cp') ? 'cp100' : (q.get('bbs') ? 'bbs1y' : 'bundle'));
   pick(pre);
+  // the Computer ID sent by the program leaves the address at once, so it does not reach the visit statistics
+  try { if (q.get('cp') || q.get('bbs')) { var u = new URL(location.href); u.searchParams.delete('cp'); u.searchParams.delete('bbs'); u.searchParams.set('plan', current.id); history.replaceState(null, '', u.pathname + u.search + u.hash); } } catch (e) {}
 
   function show(id, on) { $(id).style.display = on ? 'block' : 'none'; }
-  var PADDLE_ON = ((PROVIDER === 'paddle' && q.get('pay') !== 'ls') || q.get('pay') === 'paddle') && !!PADDLE_TOKEN;
-  if (!PADDLE_ON && $('payHint')) {
-    $('payHint').innerHTML = 'Payment is handled by Lemon Squeezy: cards and PayPal (Apple Pay / Google Pay too, where your device and browser support them). Your activation code is emailed automatically within a minute.' +
-      ' <span class="ar">الدفع عبر Lemon Squeezy ويصلك كود التفعيل بالبريد تلقائياً خلال دقيقة.</span>';
-  }
+  var PADDLE_ON = !!PADDLE_TOKEN;
 
   $('f').addEventListener('submit', function (ev) {
     ev.preventDefault();

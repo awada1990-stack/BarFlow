@@ -59,11 +59,11 @@
     en: OFFER.en.replace('{C}', '<b class="bfp-code">' + CODE + '</b>'),
     ar: OFFER.ar.replace('{C}', '<b class="bfp-code">' + CODE + '</b>')
   };
-  var CSS = '.bfp{display:block;background:#f28c28;color:#0f2747;text-align:center;font:700 15px/1.4 "Segoe UI",Roboto,Tahoma,Arial,sans-serif;padding:9px 14px;text-decoration:none;position:relative;z-index:60}' +
-    '.bfp:hover{background:#e07410;color:#0f2747}.bfp .bfp-code{background:#0f2747;color:#fff;border-radius:6px;padding:1px 8px;margin:0 3px;letter-spacing:1px;font-weight:800;white-space:nowrap}' +
+  var CSS = '.bfp{display:block;background:#FF5A1F;color:#0E2240;text-align:center;font:700 15px/1.4 "Segoe UI",Roboto,Tahoma,Arial,sans-serif;padding:9px 14px;text-decoration:none;position:relative;z-index:60}' +
+    '.bfp:hover{background:#D9480F;color:#0E2240}.bfp .bfp-code{background:#0E2240;color:#fff;border-radius:6px;padding:1px 8px;margin:0 3px;letter-spacing:1px;font-weight:800;white-space:nowrap}' +
     '.pl .price .bfp-old{font-size:22px;font-weight:600;color:#7a8699;text-decoration:line-through;margin-inline-end:10px}' +
     '.pl .price .bfp-new{color:#c8570a}.pl .price .bfp-new+small{display:block;margin:2px 0 0}' +
-    '.pl .bfp-badge{display:inline-block;background:#0f2747;color:#fff;font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px;margin:2px 0 8px;align-self:flex-start;letter-spacing:.3px}' +
+    '.pl .bfp-badge{display:inline-block;background:#0E2240;color:#fff;font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px;margin:2px 0 8px;align-self:flex-start;letter-spacing:.3px}' +
     '.pl .bfp-badge+h3{margin-top:0}';
 
   function pricingTarget(l) {

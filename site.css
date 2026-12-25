@@ -1,5 +1,5 @@
 
-  :root { --navy:#12305a; --orange:#f28c28; --bg:#f4f6fa; --ink:#1b2430; --mute:#5e6b7d; --line:#dde3ec; }
+  :root { --navy:#0E2240; --orange:#FF5A1F; --bg:#f4f6fa; --ink:#1b2430; --mute:#5e6b7d; --line:#dde3ec; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; font:16px/1.65 "Segoe UI",Roboto,Tahoma,Arial,sans-serif; color:var(--ink); background:var(--bg); }

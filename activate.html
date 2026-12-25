@@ -5,8 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Activate BarFlow</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-  :root { --navy:#12305a; --orange:#f28c28; --bg:#f4f6fa; --ink:#1b2430; --mute:#5e6b7d; --line:#dde3ec; --bad:#c0392b; --ok:#1e8e5a; }
+  :root { --navy:#0E2240; --orange:#FF5A1F; --bg:#f4f6fa; --ink:#1b2430; --mute:#5e6b7d; --line:#dde3ec; --bad:#c0392b; --ok:#1e8e5a; }
   * { box-sizing:border-box; }
   body { margin:0; font:16px/1.6 "Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); }
   header { background:var(--navy); color:#fff; border-bottom:5px solid var(--orange); padding:26px 20px; text-align:center; }
@@ -29,7 +32,7 @@
 </style>
 </head>
 <body>
-<header><a href="index.html"><h1>Bar<span>Flow</span></h1></a><div>Activate your licence &middot; تفعيل الترخيص</div></header>
+<header><a href="index.html"><h1><img src="/logo-white.svg" alt="BarFlow" width="205" height="56" style="vertical-align:middle"></h1></a><div>Activate your licence &middot; تفعيل الترخيص</div></header>
 <main>
   <div class="card">
     <h2>Get your license code <span class="ar">احصل على كود الرخصة</span></h2>
@@ -88,7 +91,12 @@
 
   if (q.get('code')) $('code').value = fmtCode(q.get('code'));
   if (q.get('c')) $('cid').value = fmtId(q.get('c'));
+  // the ID the same computer had in older versions: the licence is moved to the new ID instead of taking a second seat
+  var cid0 = fmtId(q.get('c') || ''), old = fmtId(q.get('o') || '');
   var p = (q.get('p') || '').toUpperCase(); if (p === 'CP' || p === 'BBS') $('prod').value = p;
+
+  // the activation code does not stay in the address bar or the browser history
+  try { if (q.get('code') || q.get('c')) history.replaceState(null, '', location.pathname); } catch (e) {}
 
   function run() {
     $('result').style.display = 'none'; $('msg').className = 'msg';
@@ -100,7 +108,7 @@
       .then(function (url) {
         url = url.trim();
         if (url.indexOf('https://script.google.com/macros/s/') !== 0) throw new Error('setup');
-        var full = url + '?action=redeem&code=' + encodeURIComponent(code) + '&cid=' + encodeURIComponent(cid) + '&p=' + $('prod').value;
+        var full = url + '?action=redeem&code=' + encodeURIComponent(code) + '&cid=' + encodeURIComponent(cid) + '&p=' + $('prod').value + (old.length === 19 && old !== cid && cid === cid0 ? '&o=' + old : '');
         return fetch(full).then(function (r) { return r.text(); }).catch(function () {
           var e = new Error('network'); e.link = full; throw e;
         });
