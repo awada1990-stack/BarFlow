@@ -1,0 +1,14 @@
+/* Shared look of the inner pages (guides, legal, buy, activation), loaded after each page's own styles. */
+:root{--mute:#4A5869;--line:#D9DFE7;--bg:#F4F6F9;--ink:#0E2240}
+main a:not([class]){color:#1b4f9c}
+body{font-size:17px;-webkit-font-smoothing:antialiased}
+header,header.small{background:#fff;color:#4A5869;border-bottom:1px solid var(--line);padding:16px 20px}
+header h1{line-height:1}header a{color:#0E2240!important}header img{height:44px!important;width:auto!important}
+nav.top{padding:0 0 14px;background:#fff}nav.top a{padding:6px 8px}nav.top a:hover{color:#C8410C}
+h2,[dir=rtl] h2,[dir=rtl] .art h2{border:0;padding:0}
+.art h1{letter-spacing:-.02em;font-size:clamp(28px,4.4vw,40px);line-height:1.18}[dir=rtl] .art h1{letter-spacing:0;line-height:1.4}
+.btn{border-radius:10px}.btn.buynow,a.buy,button:not(.lang button){color:#0E2240}
+.btn.buynow:hover,a.buy:hover{background:#ff7a48}
+:focus-visible{outline:3px solid #FF5A1F;outline-offset:2px}
+.list a:hover{border-color:#0E2240}
+@media(max-width:600px){table.data{display:block;overflow-x:auto}}
